@@ -1,0 +1,38 @@
+[
+    {
+        "Task":"Sentiment",
+        "Model":"Groq LLM",
+        "Accuracy":1.0,
+        "Macro_F1":1.0
+    },
+    {
+        "Task":"Sentiment",
+        "Model":"TF-IDF + Logistic Regression",
+        "Accuracy":0.9867,
+        "Macro_F1":0.6622
+    },
+    {
+        "Task":"Sentiment",
+        "Model":"MiniLM + Logistic Regression",
+        "Accuracy":0.9933,
+        "Macro_F1":0.8867
+    },
+    {
+        "Task":"Topic",
+        "Model":"Groq LLM",
+        "Accuracy":0.6067,
+        "Macro_F1":0.5189
+    },
+    {
+        "Task":"Topic",
+        "Model":"TF-IDF + Logistic Regression",
+        "Accuracy":0.4267,
+        "Macro_F1":0.3155
+    },
+    {
+        "Task":"Topic",
+        "Model":"MiniLM + Logistic Regression",
+        "Accuracy":0.4867,
+        "Macro_F1":0.3345
+    }
+]

@@ -1,0 +1,7 @@
+Task,Model,Accuracy,Macro_F1
+Sentiment,Groq LLM,1.0,1.0
+Sentiment,TF-IDF + Logistic Regression,0.9867,0.6622
+Sentiment,MiniLM + Logistic Regression,0.9933,0.8867
+Topic,Groq LLM,0.6067,0.5189
+Topic,TF-IDF + Logistic Regression,0.4267,0.3155
+Topic,MiniLM + Logistic Regression,0.4867,0.3345

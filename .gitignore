@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment secrets
+.env
+
+# Data - NEVER COMMIT
+data/
+app_data/
+
+# DuckDB
+*.duckdb
+*.wal
+
+# dbt
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Models and indexes
+*.joblib
+*.faiss
+*.index
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+# Logs
+logs/
+*.log
+
+# Environment and editor files
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.bak
+# Local dbt user configuration
+dbt_project/.user.yml
+
+# Local evaluation labels
+eval/gold_reviews.csv

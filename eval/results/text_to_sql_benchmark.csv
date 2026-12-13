@@ -1,0 +1,204 @@
+id,question,generation_success,validation_success,execution_success,generation_time_sec,validation_time_sec,execution_time_sec,result_rows,generated_sql,validated_sql,error
+1,Which are the top 10 restaurants by total revenue?,True,True,True,0.721,0.046,1.576,10,"SELECT restaurant_id,
+       restaurant_name,
+       city,
+       cuisine,
+       total_revenue
+FROM mart_restaurant_performance
+ORDER BY total_revenue DESC
+LIMIT 10;","SELECT restaurant_id, restaurant_name, city, cuisine, total_revenue FROM mart_restaurant_performance ORDER BY total_revenue DESC LIMIT 10",
+2,Which are the top 10 restaurants by total orders?,True,True,True,0.792,0.001,0.053,10,"SELECT restaurant_id, restaurant_name, city, cuisine, total_orders
+FROM mart_restaurant_performance
+ORDER BY total_orders DESC
+LIMIT 10;","SELECT restaurant_id, restaurant_name, city, cuisine, total_orders FROM mart_restaurant_performance ORDER BY total_orders DESC LIMIT 10",
+3,Which restaurants have the highest average customer ratings?,True,True,True,0.467,0.001,0.037,10,"SELECT restaurant_id,
+       restaurant_name,
+       city,
+       cuisine,
+       average_rating
+FROM mart_restaurant_performance
+ORDER BY average_rating DESC
+LIMIT 10;","SELECT restaurant_id, restaurant_name, city, cuisine, average_rating FROM mart_restaurant_performance ORDER BY average_rating DESC LIMIT 10",
+4,Which cities have the most restaurants?,True,True,True,0.511,0.001,0.17,100,"SELECT
+    city,
+    COUNT(DISTINCT restaurant_id) AS restaurant_count
+FROM
+    mart_restaurant_performance
+GROUP BY
+    city
+ORDER BY
+    restaurant_count DESC;","SELECT city, COUNT(DISTINCT restaurant_id) AS restaurant_count FROM mart_restaurant_performance GROUP BY city ORDER BY restaurant_count DESC LIMIT 100",
+5,What is the average order value by city?,True,True,True,0.659,0.002,0.1,100,"SELECT
+    city,
+    SUM(total_revenue) / SUM(total_orders) AS avg_order_value
+FROM
+    mart_restaurant_performance
+GROUP BY
+    city;","SELECT city, SUM(total_revenue) / SUM(total_orders) AS avg_order_value FROM mart_restaurant_performance GROUP BY city LIMIT 100",
+6,Which cuisines generate the highest total revenue?,True,True,True,0.467,0.001,0.089,100,"SELECT cuisine, SUM(total_revenue) AS total_revenue
+FROM mart_restaurant_performance
+GROUP BY cuisine
+ORDER BY total_revenue DESC
+LIMIT 100;","SELECT cuisine, SUM(total_revenue) AS total_revenue FROM mart_restaurant_performance GROUP BY cuisine ORDER BY total_revenue DESC LIMIT 100",
+7,Which restaurants have the highest cancellation rates?,True,True,True,0.333,0.001,0.053,100,"SELECT restaurant_id,
+       restaurant_name,
+       city,
+       cuisine,
+       cancellation_rate_pct
+FROM mart_restaurant_risk
+ORDER BY cancellation_rate_pct DESC
+LIMIT 100;","SELECT restaurant_id, restaurant_name, city, cuisine, cancellation_rate_pct FROM mart_restaurant_risk ORDER BY cancellation_rate_pct DESC LIMIT 100",
+8,What is the average cancellation rate by city?,True,True,True,0.85,0.001,0.057,100,"SELECT
+    restaurant_city,
+    AVG(cancellation_rate_pct) AS avg_cancellation_rate_pct
+FROM
+    mart_daily_city_revenue
+GROUP BY
+    restaurant_city;","SELECT restaurant_city, AVG(cancellation_rate_pct) AS avg_cancellation_rate_pct FROM mart_daily_city_revenue GROUP BY restaurant_city LIMIT 100",
+9,Which restaurants have the highest negative review rates?,True,True,True,0.795,0.001,0.053,100,"SELECT restaurant_id, restaurant_name, city, cuisine, negative_review_rate_pct
+FROM mart_restaurant_risk
+ORDER BY negative_review_rate_pct DESC
+LIMIT 100;","SELECT restaurant_id, restaurant_name, city, cuisine, negative_review_rate_pct FROM mart_restaurant_risk ORDER BY negative_review_rate_pct DESC LIMIT 100",
+10,Which cities have the highest average restaurant risk scores?,True,True,True,0.588,0.001,0.079,100,"SELECT
+    city,
+    AVG(restaurant_risk_score) AS avg_risk_score
+FROM
+    mart_restaurant_risk
+GROUP BY
+    city
+ORDER BY
+    avg_risk_score DESC;","SELECT city, AVG(restaurant_risk_score) AS avg_risk_score FROM mart_restaurant_risk GROUP BY city ORDER BY avg_risk_score DESC LIMIT 100",
+11,What are the most common negative review topics?,True,True,True,0.672,0.002,0.077,100,"SELECT topic, negative_reviews
+FROM mart_review_insights
+ORDER BY negative_reviews DESC
+LIMIT 100;","SELECT topic, negative_reviews FROM mart_review_insights ORDER BY negative_reviews DESC LIMIT 100",
+12,Which cuisine has the highest negative review rate?,True,True,True,0.916,0.004,0.084,1,"SELECT
+    cuisine,
+    SUM(negative_reviews)::FLOAT / SUM(total_reviews) AS negative_review_rate_pct
+FROM mart_restaurant_risk
+GROUP BY cuisine
+ORDER BY negative_review_rate_pct DESC
+LIMIT 1;","SELECT cuisine, CAST(SUM(negative_reviews) AS REAL) / SUM(total_reviews) AS negative_review_rate_pct FROM mart_restaurant_risk GROUP BY cuisine ORDER BY negative_review_rate_pct DESC LIMIT 1",
+13,What is the average rating for each review topic?,True,True,True,0.216,0.0,0.05,100,"SELECT topic, average_rating
+FROM mart_review_insights
+LIMIT 100;","SELECT topic, average_rating FROM mart_review_insights LIMIT 100",
+14,Which cities have the highest number of negative reviews?,True,True,True,0.798,0.002,0.067,100,"SELECT city, SUM(negative_reviews) AS total_negative_reviews
+FROM mart_restaurant_risk
+GROUP BY city
+ORDER BY total_negative_reviews DESC;","SELECT city, SUM(negative_reviews) AS total_negative_reviews FROM mart_restaurant_risk GROUP BY city ORDER BY total_negative_reviews DESC LIMIT 100",
+15,What is the distribution of review topics across cuisines?,True,True,True,0.463,0.001,0.058,100,"SELECT
+    cuisine,
+    topic,
+    topic_review_count,
+    topic_share_pct
+FROM mart_review_insights
+ORDER BY cuisine, topic;","SELECT cuisine, topic, topic_review_count, topic_share_pct FROM mart_review_insights ORDER BY cuisine, topic LIMIT 100",
+16,What is the average delivery time by city?,True,True,True,0.751,0.001,0.057,100,"SELECT
+    restaurant_city,
+    AVG(average_delivery_minutes) AS avg_delivery_minutes
+FROM
+    mart_delivery_sla
+GROUP BY
+    restaurant_city;","SELECT restaurant_city, AVG(average_delivery_minutes) AS avg_delivery_minutes FROM mart_delivery_sla GROUP BY restaurant_city LIMIT 100",
+17,Which cities have the highest P90 delivery time?,True,True,True,0.481,0.01,0.093,100,"SELECT
+    restaurant_city,
+    AVG(p90_delivery_minutes) AS avg_p90_delivery_minutes
+FROM
+    mart_delivery_sla
+GROUP BY
+    restaurant_city
+ORDER BY
+    avg_p90_delivery_minutes DESC
+LIMIT 100;","SELECT restaurant_city, AVG(p90_delivery_minutes) AS avg_p90_delivery_minutes FROM mart_delivery_sla GROUP BY restaurant_city ORDER BY avg_p90_delivery_minutes DESC LIMIT 100",
+18,Which delivery hours have the highest average delivery time?,True,True,True,,,,24,"SELECT
+    order_hour,
+    AVG(average_delivery_minutes) AS avg_delivery_minutes
+FROM mart_delivery_sla
+GROUP BY order_hour
+ORDER BY avg_delivery_minutes DESC;","SELECT order_hour, AVG(average_delivery_minutes) AS avg_delivery_minutes FROM mart_delivery_sla GROUP BY order_hour ORDER BY avg_delivery_minutes DESC LIMIT 100",
+19,How many orders are delivered and cancelled in each city?,True,True,True,0.559,0.002,0.096,100,"SELECT
+    restaurant_city,
+    SUM(delivered_orders) AS total_delivered,
+    SUM(cancelled_orders) AS total_cancelled
+FROM mart_daily_city_revenue
+GROUP BY restaurant_city;","SELECT restaurant_city, SUM(delivered_orders) AS total_delivered, SUM(cancelled_orders) AS total_cancelled FROM mart_daily_city_revenue GROUP BY restaurant_city LIMIT 100",
+20,What is the average P50 delivery time by city?,True,True,True,0.693,0.002,0.058,100,"SELECT
+    restaurant_city,
+    AVG(p50_delivery_minutes) AS avg_p50_delivery_minutes
+FROM
+    mart_delivery_sla
+GROUP BY
+    restaurant_city;","SELECT restaurant_city, AVG(p50_delivery_minutes) AS avg_p50_delivery_minutes FROM mart_delivery_sla GROUP BY restaurant_city LIMIT 100",
+21,Which restaurants have more than 1000 orders?,True,True,True,0.582,0.002,0.069,0,"SELECT restaurant_id, restaurant_name, city, cuisine, total_orders
+FROM mart_restaurant_performance
+WHERE total_orders > 1000
+LIMIT 100;","SELECT restaurant_id, restaurant_name, city, cuisine, total_orders FROM mart_restaurant_performance WHERE total_orders > 1000 LIMIT 100",
+22,Which restaurants have more than 100 reviews?,True,True,True,0.48,0.001,0.075,0,"SELECT restaurant_id, restaurant_name, total_reviews
+FROM mart_restaurant_performance
+WHERE total_reviews > 100
+LIMIT 100;","SELECT restaurant_id, restaurant_name, total_reviews FROM mart_restaurant_performance WHERE total_reviews > 100 LIMIT 100",
+23,Which cities have the highest GMV?,True,True,True,0.397,0.002,0.087,100,"SELECT
+    restaurant_city,
+    SUM(gmv) AS total_gmv
+FROM
+    mart_daily_city_revenue
+GROUP BY
+    restaurant_city
+ORDER BY
+    total_gmv DESC;","SELECT restaurant_city, SUM(gmv) AS total_gmv FROM mart_daily_city_revenue GROUP BY restaurant_city ORDER BY total_gmv DESC LIMIT 100",
+24,What is the daily GMV trend?,True,True,True,0.631,0.002,0.067,100,"SELECT
+    order_date,
+    SUM(gmv) AS daily_gmv
+FROM
+    mart_daily_city_revenue
+GROUP BY
+    order_date
+ORDER BY
+    order_date;","SELECT order_date, SUM(gmv) AS daily_gmv FROM mart_daily_city_revenue GROUP BY order_date ORDER BY order_date LIMIT 100",
+25,Which restaurants have the lowest average order value?,True,True,True,0.595,0.001,0.041,100,"SELECT restaurant_id, restaurant_name, city, cuisine, average_order_value
+FROM mart_restaurant_performance
+ORDER BY average_order_value ASC
+LIMIT 100;","SELECT restaurant_id, restaurant_name, city, cuisine, average_order_value FROM mart_restaurant_performance ORDER BY average_order_value ASC LIMIT 100",
+26,Compare cancellation rates across cuisines.,True,True,True,0.635,0.001,0.053,100,"SELECT
+    cuisine,
+    AVG(cancellation_rate_pct) AS avg_cancellation_rate_pct
+FROM
+    mart_restaurant_risk
+GROUP BY
+    cuisine
+ORDER BY
+    avg_cancellation_rate_pct DESC;","SELECT cuisine, AVG(cancellation_rate_pct) AS avg_cancellation_rate_pct FROM mart_restaurant_risk GROUP BY cuisine ORDER BY avg_cancellation_rate_pct DESC LIMIT 100",
+27,Which cities have at least 100 restaurants?,True,True,True,0.593,0.001,0.082,100,"SELECT city
+FROM mart_restaurant_performance
+GROUP BY city
+HAVING COUNT(DISTINCT restaurant_id) >= 100;",SELECT city FROM mart_restaurant_performance GROUP BY city HAVING COUNT(DISTINCT restaurant_id) >= 100 LIMIT 100,
+28,Which review topics have the highest topic share?,True,True,True,0.64,0.001,0.077,10,"SELECT topic, topic_share_pct
+FROM mart_review_insights
+ORDER BY topic_share_pct DESC
+LIMIT 10;","SELECT topic, topic_share_pct FROM mart_review_insights ORDER BY topic_share_pct DESC LIMIT 10",
+29,Which restaurants have both high cancellation rates and high negative review rates?,True,True,True,0.773,0.001,0.04,100,"SELECT
+    restaurant_id,
+    restaurant_name,
+    city,
+    cuisine,
+    cancellation_rate_pct,
+    negative_review_rate_pct
+FROM
+    mart_restaurant_risk
+WHERE
+    cancellation_rate_pct > 0.20
+    AND negative_review_rate_pct > 0.20
+ORDER BY
+    cancellation_rate_pct DESC,
+    negative_review_rate_pct DESC
+LIMIT 100;","SELECT restaurant_id, restaurant_name, city, cuisine, cancellation_rate_pct, negative_review_rate_pct FROM mart_restaurant_risk WHERE cancellation_rate_pct > 0.20 AND negative_review_rate_pct > 0.20 ORDER BY cancellation_rate_pct DESC, negative_review_rate_pct DESC LIMIT 100",
+30,Show the top 10 cities by total delivered orders.,True,True,True,0.627,0.001,0.037,10,"SELECT
+    restaurant_city AS city,
+    SUM(delivered_orders) AS total_delivered_orders
+FROM
+    mart_daily_city_revenue
+GROUP BY
+    restaurant_city
+ORDER BY
+    total_delivered_orders DESC
+LIMIT 10;","SELECT restaurant_city AS city, SUM(delivered_orders) AS total_delivered_orders FROM mart_daily_city_revenue GROUP BY restaurant_city ORDER BY total_delivered_orders DESC LIMIT 10",

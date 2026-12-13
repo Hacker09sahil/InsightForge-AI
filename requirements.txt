@@ -1,0 +1,31 @@
+
+# Data processing and storage
+pandas
+numpy
+pyarrow
+duckdb
+
+# Data transformation
+dbt-duckdb
+
+# Machine learning and NLP
+scikit-learn
+sentence-transformers
+rank-bm25
+joblib
+
+# LLM and vector database
+groq
+qdrant-client
+python-dotenv
+
+# SQL validation
+sqlglot
+
+# Dashboard and visualization
+streamlit
+plotly
+matplotlib
+
+# Notebook environment
+jupyter

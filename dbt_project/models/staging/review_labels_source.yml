@@ -1,0 +1,11 @@
+
+version: 2
+
+sources:
+  - name: reviewlens_gold
+    description: "Gold-layer review labels generated from distinct review comments."
+    tables:
+      - name: review_labels
+        description: "Review-level sentiment and topic labels."
+        meta:
+          external_location: "../data/gold/review_labels.parquet"

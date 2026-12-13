@@ -1,0 +1,8 @@
+topic,total_reviews,negative_reviews,negative_review_rate_pct
+delivery,58986.0,19490.0,33.04
+pricing,43055.0,13306.0,30.9
+packaging,64480.0,15540.0,24.1
+service,24772.0,5208.0,21.02
+food_quality,64909.0,6526.0,10.05
+other,34018.0,0.0,0.0
+app,9780.0,0.0,0.0
